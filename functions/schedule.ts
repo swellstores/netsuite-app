@@ -6,8 +6,12 @@ export const config: SwellConfig = {
   description: "Every 15 minutes: read what changed in NetSuite, and start a run for orders that still wait for NetSuite",
   cron: {
     schedule: "*/15 * * * *",
-    // No runs and no logs while the app is off
-    conditions: { $settings: { connection: { enabled: true } } },
+    // No runs and no logs while the app is off, or before the connection is filled in
+    conditions: {
+      $settings: {
+        connection: { enabled: true, account_id: { $empty: false }, client_id: { $empty: false }, certificate_id: { $empty: false } },
+      },
+    },
   },
 };
 

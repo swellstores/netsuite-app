@@ -313,6 +313,19 @@ describe("review fixes", () => {
     expect(store.salesorders[0].fulfillments || []).toHaveLength(0);
   });
 
+  it("records no payment for an invoice settled by a credit memo, and says so once", async () => {
+    const { ns, store, ctx, pull } = await setup({ settings: { invoices: { payments: true, payment_method: "net_terms" } } });
+    const { rec } = await claimOrder(ctx(), data.ORDER_ID, "test");
+    await run(ctx(), rec);
+    Object.assign(ns.addInvoice(ns.state.salesOrders[0].id, 125, 0), { applied: ["CustPymt", "CustCred"] });
+    await pull();
+    expect(store.payments).toHaveLength(0);
+    expect(store.salesorders[0].payment_note).toContain("credit memo");
+    expect(store.salesorders[0].payment_recorded || 0).toBe(0);
+    await pull();
+    expect(store.payments).toHaveLength(0);
+  });
+
   it("records no payment without a manual method", async () => {
     const { ns, store, ctx, pull } = await setup({ settings: { invoices: { payments: true } } });
     const { rec } = await claimOrder(ctx(), data.ORDER_ID, "test");

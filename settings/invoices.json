@@ -14,7 +14,7 @@
       "id": "payments",
       "label": "Record the payment in Swell when a NetSuite invoice is paid",
       "type": "toggle",
-      "description": "For orders on payment terms: once an invoice is paid in full in NetSuite, the payment is recorded on the Swell order with the manual method below.",
+      "description": "For orders on payment terms: once nothing is due on the order's NetSuite invoices and they were settled by customer payments or deposits, the payment is recorded on the Swell order with the manual method below. Invoices settled another way, such as with a credit memo, are noted on the record and no payment is recorded.",
       "default": false
     },
     {

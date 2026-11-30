@@ -230,6 +230,10 @@
       "label": "Payment recorded in Swell",
       "scale": 2
     },
+    "payment_note": {
+      "type": "string",
+      "label": "Payment check"
+    },
     "open": {
       "type": "bool",
       "label": "Followed",

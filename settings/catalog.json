@@ -1,7 +1,7 @@
 {
   "label": "Prices and stock",
   "position": 4,
-  "description": "Every 15 minutes the app reads the NetSuite items that changed, finds the Swell product or variant with the same SKU, and sets its prices for the price levels under Customers and its stock. Products without a matching SKU keep their Swell prices and stock, and are listed under NetSuite pulls.",
+  "description": "Every 15 minutes the app reads the NetSuite items that changed, finds the Swell product or variant with the same SKU, and sets its prices for the price levels under Customers and its stock. Products without a matching SKU keep their Swell prices and stock. NetSuite SKUs that match no Swell product are listed under NetSuite pulls.",
   "fields": [
     {
       "id": "prices",

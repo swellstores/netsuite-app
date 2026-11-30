@@ -121,8 +121,10 @@ interface CachedToken {
 
 const tokens = new Map<string, CachedToken>();
 
+// One worker serves every store with the app. The private key is part of the key, so a store
+// that enters another store's IDs never gets that store's token
 function tokenKey(conn: Connection): string {
-  return `${conn.accountId}|${conn.clientId}|${conn.certificateId}|${conn.privateKey.length}`;
+  return `${conn.accountId}|${conn.clientId}|${conn.certificateId}|${conn.privateKey}`;
 }
 
 /** Forgets the worker's token, after the merchant changed the connection */

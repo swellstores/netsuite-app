@@ -1,7 +1,7 @@
 {
   "label": "Orders",
   "position": 2,
-  "description": "How Swell orders become NetSuite sales orders. Items are matched by SKU. The sales order carries the price the buyer saw, the PO number, the shipping charge and the Swell order number as its external ID, so it is never created twice. NetSuite calculates the tax. Test connection lists the IDs to use below.",
+  "description": "How Swell orders become NetSuite sales orders. Items are matched by SKU. The sales order carries the price the buyer saw, the PO number, the shipping charge and the Swell order's ID as its external ID, so it is never created twice. NetSuite calculates the tax: if your store's prices include tax, the app sends the amounts without it. Test connection lists the IDs to use below.",
   "fields": [
     {
       "id": "send_on",

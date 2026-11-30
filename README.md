@@ -18,7 +18,7 @@ The app runs inside Swell and needs nothing installed in NetSuite: no SuiteScrip
 | Stock | NetSuite → Swell | Every 15 minutes, or a full sync | NetSuite, for products with stock tracking on |
 | Invoices (number, total, amount due, due date, status) | NetSuite → Swell | Every 15 minutes | NetSuite |
 | Item fulfillments → Swell shipments with tracking | NetSuite → Swell | Every 15 minutes | NetSuite |
-| Payment of an invoice paid in full | NetSuite → Swell | Every 15 minutes, if turned on | NetSuite |
+| Payment, once the order's invoices are paid by customer payments or deposits | NetSuite → Swell | Every 15 minutes, if turned on | NetSuite |
 | Cancellation | Swell → NetSuite | When the order is canceled | Closed in NetSuite only while nothing is fulfilled or billed |
 
 ## Setup
@@ -67,7 +67,7 @@ Save. NetSuite shows the **Client ID** (consumer key) once: copy it.
 2. Copy all of the certificate, including the `BEGIN` and `END` lines, into a text file named `swell.pem`.
 3. In NetSuite: Setup > Integration > Manage Authentication > **OAuth 2.0 Client Credentials (M2M) Setup** > Create New. Choose the integration user, the role from step 2 and the `Swell` integration, upload `swell.pem`, and save. Copy the **Certificate ID** NetSuite shows.
 
-The certificate is valid for two years. Before it expires, choose Create certificate again and repeat this step.
+The certificate is valid for two years. To renew it, choose Create certificate again and repeat this step straight away: the old certificate stops working as soon as the new one is made.
 
 ### 5. Settings (Swell)
 
@@ -97,7 +97,7 @@ The certificate is valid for two years. Before it expires, choose Create certifi
 **Invoices and shipments.**
 
 - **Create Swell shipments from NetSuite fulfillments** (on).
-- **Record the payment in Swell when a NetSuite invoice is paid** (off), and **Record payments as**: the ID of a manual payment method, such as your method for payment terms. Payments are recorded only with a manual method, never a card or store credit, which would charge the customer.
+- **Record the payment in Swell when a NetSuite invoice is paid** (off), and **Record payments as**: the ID of a manual payment method, such as your method for payment terms. Enter a manual method, never a card or store credit, which would charge the customer. A payment is recorded once nothing is due on the order's invoices and they were settled by customer payments or deposits. Invoices settled another way, such as with a credit memo, are noted on the record under **Payment check**, and no payment is recorded.
 
 ### 6. Start
 
@@ -110,7 +110,7 @@ Settings are separate for the store's test and live environments, and both start
 
 ## What the app sends
 
-**The customer.** The order's Swell account is matched to a NetSuite customer, first by the external ID the app gives the customers it creates (`swell-acc-<account id>`). A **business account** is then matched by e-mail address to an existing NetSuite customer. Individual accounts are never matched by e-mail: anyone can register with someone else's address, and the match would give them that customer's prices, terms and credit. With no match, a customer is created: a company when the account has a company name, a person otherwise, with e-mail, phone, the billing address and the subsidiary from the settings. The NetSuite ID is saved on the Swell account, so the lookup happens once per customer.
+**The customer.** The order's Swell account is matched to a NetSuite customer, first by the external ID the app gives the customers it creates (`swell-acc-<account id>`). An account **in a customer group** is then matched by e-mail address to an existing NetSuite customer. Other accounts are never matched by e-mail: anyone can register with someone else's address, and the match would give them that customer's prices, terms and credit. Only the merchant can put an account in a customer group, so to connect a buyer to their existing NetSuite customer, put their account in a group before their first order. With no match, a customer is created: a company when the account has a company name, a person otherwise, with e-mail, phone, the billing address and the subsidiary from the settings. The NetSuite ID is saved on the Swell account, so the lookup happens once per customer.
 
 A customer matched by e-mail existed in NetSuite before Swell, so its company name and phone stay as NetSuite has them: changes in Swell are not sent to it. Customers the app created sync both ways.
 
@@ -129,7 +129,7 @@ A customer matched by e-mail existed in NetSuite before Swell, so its company na
 | Shipping and billing address | From the order |
 | Location, department, class, custom body fields | From the settings |
 
-NetSuite applies the customer's payment terms and calculates the tax, with legacy tax, SuiteTax or Avalara, whichever the account uses. If NetSuite's total differs from the Swell order's, the record notes it under **Total check**, but the order isn't stopped.
+NetSuite applies the customer's payment terms and calculates the tax, with legacy tax, SuiteTax or Avalara, whichever the account uses. On a store whose prices include tax, the app sends each line and the shipping charge without the tax, for NetSuite to add its own. If NetSuite's total differs from the Swell order's, the record notes it under **Total check**, but the order isn't stopped.
 
 ## In the dashboard
 
@@ -157,7 +157,7 @@ NetSuite applies the customer's payment terms and calculates the tax, with legac
 ## Known limits of v1
 
 - **Stock between an order and its sales order.** Swell's stock drops when an order is placed. NetSuite's available quantity drops once the sales order commits it. Until then, a stock sync can set Swell back to NetSuite's level: briefly with orders sent when placed, or until payment with orders sent when paid, or longer for sales orders pending approval. Keep a small buffer on fast sellers, or sync stock as on hand.
-- **Several NetSuite customers with one e-mail address.** A business account is matched to the one with the lowest internal ID.
+- **Several NetSuite customers with one e-mail address.** An account in a customer group is matched to the one with the lowest internal ID.
 - **Customer-specific prices, multiple currencies, returns and quotes** are not synced yet.
 
 ## Development
@@ -188,6 +188,7 @@ These are written from NetSuite's documentation and need checking on a sandbox. 
 10. **Shipping cost without a shipping item.** Whether NetSuite takes `shippingCost` on a sales order with no `shipMethod`.
 11. **Shipment e-mails.** Shipments the app creates are written with `$events: true`. Check that the customer gets the usual shipment e-mail, once.
 12. **The role.** The permissions in Setup step 2 are the expected minimum for these records and SuiteQL. Confirm none is missing and none is extra.
+13. **What settled an invoice.** `nexttransactionlinelink` with `linktype = 'Payment'`, and `CustPymt` and `DepAppl` as the kinds that count as money received (`queries.ts`, `invoiceApplications`).
 
 ## License
 

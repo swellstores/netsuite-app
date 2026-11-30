@@ -2,7 +2,8 @@
  * Customers, both ways.
  *
  * Out: an order's Swell account is matched to a NetSuite customer by the external ID the app
- * gives the customers it creates, then by e-mail address; with none, a customer is created.
+ * gives the customers it creates, then, for an account the merchant put in a customer group,
+ * by e-mail address; with none, a customer is created.
  * The NetSuite ID is kept on the account, so this happens once per customer.
  *
  * In: NetSuite owns terms, credit limit and price level, which sets the customer group.
@@ -86,12 +87,13 @@ export function customerBody(account: SwellRecord, settings: Settings): SwellRec
 export type LinkedBy = "created" | "external_id" | "email";
 
 /**
- * An e-mail address in Swell proves nothing: anybody can register with a customer's address.
- * Only business accounts, which the merchant approves, are matched to an existing NetSuite
- * customer by e-mail; that customer's terms, credit and prices then apply to the account.
+ * An e-mail address in Swell proves nothing: anybody can register with a customer's address,
+ * and a shopper can also set their own account type. Only an account in a customer group,
+ * which only the merchant can assign, is matched to an existing NetSuite customer by e-mail;
+ * that customer's terms, credit and prices then apply to the account.
  */
 export function matchesByEmail(account: SwellRecord): boolean {
-  return account.type === "business" && Boolean(clean(account.email));
+  return Boolean(clean(account.group)) && Boolean(clean(account.email));
 }
 
 async function findCustomer(conn: Connection, account: SwellRecord): Promise<{ id: string; by: LinkedBy } | undefined> {

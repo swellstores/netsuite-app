@@ -181,6 +181,11 @@ export async function createNetSuite(options: { taxRate?: number; oneWorld?: boo
       const wanted = locations ? nums(locations[1]) : undefined;
       return page(state.inventory.filter((row) => items.includes(row.item) && (!wanted || wanted.includes(row.location))), query);
     }
+    if (/FROM nexttransactionlinelink/.test(q)) {
+      const wanted = nums(q.match(/previousdoc IN \((.*?)\)/)![1]);
+      const settled = state.invoices.filter((row) => wanted.includes(row.id) && Number(row.foreignamountunpaid) < Number(row.foreigntotal));
+      return page(settled.flatMap((row) => ((row.applied as string[]) || ["CustPymt"]).map((type) => ({ invoice: row.id, type }))), query);
+    }
     if (/recordtype = 'invoice'/.test(q)) {
       const sos = nums(q.match(/createdfrom IN \((.*?)\)/)![1]);
       return page(state.invoices.filter((row) => sos.includes(row.createdfrom)), query);

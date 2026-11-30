@@ -1,7 +1,7 @@
 {
   "label": "Customers",
   "position": 3,
-  "description": "A Swell customer is matched to a NetSuite customer by e-mail address, or created in NetSuite with their first order. After that, NetSuite decides their payment terms, credit limit and price level, which sets their Swell customer group. Company name and phone can be changed on either side.",
+  "description": "With their first order, a Swell customer in a customer group is matched to the NetSuite customer with the same e-mail address. Any other customer, and one with no match, is created in NetSuite. To connect a buyer to their existing NetSuite customer, put their account in a customer group before their first order. After that, NetSuite decides their payment terms, credit limit and price level, which sets their Swell customer group. Company name and phone can be changed on either side.",
   "fields": [
     {
       "id": "subsidiary",

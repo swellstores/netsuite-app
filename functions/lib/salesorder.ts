@@ -3,7 +3,8 @@
  *
  * Items are matched by SKU. Each line carries the price the buyer saw, after the item's
  * discounts, as a custom price (price level -1), so NetSuite's own price levels don't change
- * what was agreed. NetSuite calculates the tax; the app compares NetSuite's total with the
+ * what was agreed. NetSuite calculates the tax, so the tax of an order whose prices include it
+ * is taken out of the amounts first; the app compares NetSuite's total with the
  * order's and notes a difference without blocking the order.
  */
 
@@ -85,9 +86,18 @@ export function poNumber(order: SwellRecord): string | undefined {
   return typeof value === "string" && value.trim() ? value.trim().slice(0, 45) : undefined;
 }
 
-function lineAmount(item: SwellRecord): number {
+/** The line's amount before tax. With prices that include tax, Swell's amounts hold the tax NetSuite adds itself */
+function lineAmount(item: SwellRecord, order: SwellRecord): number {
   const total = Number(item.price_total ?? Number(item.price || 0) * Number(item.quantity || 0));
-  return round2(total - Number(item.discount_total || 0));
+  const includedTax = order.item_tax_included ? Number(item.tax_total || 0) : 0;
+  return round2(total - Number(item.discount_total || 0) - includedTax);
+}
+
+/** The shipping charge before tax */
+function shippingAmount(order: SwellRecord): number {
+  const total = Number(order.shipment_total ?? order.shipment_price ?? 0);
+  const includedTax = order.shipment_tax_included ? Number(order.shipment_tax || 0) : 0;
+  return round2(total - includedTax);
 }
 
 function extraValue(value: unknown): string | number | boolean | undefined {
@@ -114,7 +124,7 @@ export function buildSalesOrder(order: SwellRecord, settings: Settings, customer
     sku: skuOf(item),
     quantity: Number(item.quantity),
   }));
-  const shipping = Number(order.shipment_total ?? order.shipment_price ?? 0);
+  const shipping = shippingAmount(order);
   const shipItem = shipItemFor(settings, order.shipping?.service);
   const po = poNumber(order);
   const extras: SwellRecord = {};
@@ -141,7 +151,7 @@ export function buildSalesOrder(order: SwellRecord, settings: Settings, customer
     ...(toAddress(order.billing) ? { billingAddress: toAddress(order.billing) } : {}),
     item: {
       items: items.map((item, index) => {
-        const amount = lineAmount(item);
+        const amount = lineAmount(item, order);
         const quantity = Number(item.quantity);
         return {
           item: { id: lines[index].item_id },

@@ -124,6 +124,12 @@
       "readonly": true
     },
     {
+      "id": "payment_note",
+      "label": "Payment check",
+      "type": "long_text",
+      "readonly": true
+    },
+    {
       "id": "invoices",
       "label": "Invoices",
       "type": "collection",
@@ -445,6 +451,15 @@
           "conditions": {
             "payment_recorded": {
               "$gt": 0
+            }
+          }
+        },
+        {
+          "id": "payment_note",
+          "conditions": {
+            "payment_note": {
+              "$exists": true,
+              "$ne": null
             }
           }
         },

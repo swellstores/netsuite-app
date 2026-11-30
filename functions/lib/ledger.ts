@@ -64,6 +64,7 @@ export interface SalesOrderRecord {
   invoiced_amount?: number | null;
   unpaid_amount?: number | null;
   payment_recorded?: number | null;
+  payment_note?: string | null;
   open?: boolean;
   cancel?: "requested" | "closed" | "kept" | null;
   problem?: string | null;

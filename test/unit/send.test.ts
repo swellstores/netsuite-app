@@ -68,6 +68,28 @@ describe("sending an order", () => {
     expect(store.alerts).toHaveLength(0);
   });
 
+  it("sends amounts without tax when the store's prices include it, for NetSuite to add its own", async () => {
+    const base = data.order();
+    const { ns, send } = await setup({
+      order: {
+        item_tax_included: true,
+        shipment_tax_included: true,
+        shipment_tax: 2.5,
+        items: [
+          { ...base.items[0], tax_total: 10 },
+          { ...base.items[1], tax_total: 8.33 },
+        ],
+      },
+    });
+    await send();
+    const so = ns.state.salesOrders[0];
+    expect(so.body.shippingCost).toBe(12.5);
+    expect(so.body.item.items).toEqual([
+      { item: { id: "501" }, quantity: 5, price: { id: "-1" }, rate: 10, amount: 50 },
+      { item: { id: "502" }, quantity: 10, price: { id: "-1" }, rate: 4.167, amount: 41.67 },
+    ]);
+  });
+
   it("notes a total that NetSuite's tax changed, without stopping", async () => {
     const { store, send } = await setup({ ns: { taxRate: 8 } });
     const outcome = await send();
@@ -75,8 +97,8 @@ describe("sending an order", () => {
     expect(store.salesorders[0].total_note).toMatch(/NetSuite's total is 133.80 USD, 8.80 more than the Swell order's 125.00/);
   });
 
-  it("uses the NetSuite customer with the same e-mail address", async () => {
-    const { ns, store, send } = await setup();
+  it("uses the NetSuite customer with the same e-mail address, for an account in a customer group", async () => {
+    const { ns, store, send } = await setup({ account: { group: "wholesale" } });
     ns.state.customers.push({ id: "42", email: "Dana@HarborMedical.test", externalid: null, companyname: "Harbor Medical", isinactive: "F" });
     await send();
     expect(ns.calls.filter((c) => c.method === "POST" && c.path === "/record/v1/customer")).toHaveLength(0);
@@ -308,8 +330,9 @@ describe("review fixes: sending", () => {
     expect(store.salesorders[0]).toMatchObject({ status: "skipped", problem_code: "canceled" });
   });
 
-  it("matches an existing NetSuite customer by e-mail only for business accounts", async () => {
-    const { ns, store, send } = await setup({ account: { type: "individual", billing: {} } });
+  it("never matches by e-mail an account the merchant has not put in a customer group", async () => {
+    // A shopper can register with a customer's e-mail address and set the account type themselves
+    const { ns, store, send } = await setup({ account: { type: "business", group: null } });
     ns.state.customers.push({ id: "42", email: "dana@harbormedical.test", externalid: null, isinactive: "F" });
     await send();
     expect(ns.state.salesOrders[0].body.entity.id).not.toBe("42");

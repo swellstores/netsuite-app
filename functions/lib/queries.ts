@@ -97,6 +97,15 @@ export function invoicesFor(salesOrderIds: string[]): string {
   return `SELECT t.id, t.tranid, t.trandate, t.duedate, t.foreigntotal, t.foreignamountunpaid, BUILTIN.DF(t.status) AS status, tl.createdfrom FROM transaction t JOIN transactionline tl ON tl.transaction = t.id AND tl.mainline = 'T' WHERE t.recordtype = 'invoice' AND tl.createdfrom IN (${ids(salesOrderIds)}) ORDER BY t.id`;
 }
 
+/**
+ * The kinds of transaction applied to the invoices: customer payments (CustPymt), deposit
+ * applications (DepAppl), credit memos (CustCred), journals. One row per invoice and kind.
+ * VERIFY: nexttransactionlinelink, with linktype 'Payment' for what settles an invoice
+ */
+export function invoiceApplications(invoiceIds: string[]): string {
+  return `SELECT DISTINCT previousdoc AS invoice, nexttype AS type FROM nexttransactionlinelink WHERE previousdoc IN (${ids(invoiceIds)}) AND linktype = 'Payment'`;
+}
+
 /** Lines of the item fulfillments made from the sales orders. Quantities on fulfillment lines are negative */
 export function fulfillmentLinesFor(salesOrderIds: string[]): string {
   return `SELECT t.id, t.tranid, t.trandate, BUILTIN.DF(t.status) AS status, tl.createdfrom, tl.item, tl.quantity FROM transaction t JOIN transactionline tl ON tl.transaction = t.id WHERE t.recordtype = 'itemfulfillment' AND tl.mainline = 'F' AND tl.item IS NOT NULL AND tl.createdfrom IN (${ids(salesOrderIds)}) ORDER BY t.id`;

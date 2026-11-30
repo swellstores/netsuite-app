@@ -92,6 +92,8 @@ const MAX_WINDOW_MINUTES = 7 * 24 * 60;
 const PULL_LOCK_MS = 30 * 60 * 1000;
 // Sales orders are followed this long at most
 const FOLLOW_DAYS = 180;
+// What counts as money received when it settles an invoice: a customer payment or an applied deposit
+const PAYMENT_TYPES = new Set(["CustPymt", "DepAppl"]);
 
 export const CUSTOMER_PAGE = 200;
 export const ITEM_PAGE = 100;
@@ -566,15 +568,26 @@ export async function pullOrders(ctx: PullContext, cursor: string): Promise<Page
 
       const paidInNetSuite = round2(invoiced - unpaid);
       const recorded = round2(Number(rec.payment_recorded) || 0);
-      if (paymentsOn(ctx.settings) && invoices.length > 0 && unpaid <= 0 && paidInNetSuite > recorded) {
-        order = order || ((await ctx.swell.get(`/orders/${rec.order_id}`)) as SwellRecord);
-        const paid = order?.id ? await recordPayment(ctx, order, round2(paidInNetSuite - recorded)) : 0;
-        if (paid > 0) {
-          counts.payments = (counts.payments || 0) + 1;
+      if (paymentsOn(ctx.settings) && invoices.length > 0 && unpaid <= 0 && paidInNetSuite > recorded && !rec.payment_note) {
+        // Nothing due is not the same as paid: a credit memo, a journal or a write-off settles an invoice too
+        const applied = await suiteqlAll<{ invoice: string | number; type?: string }>(ctx.conn, Q.invoiceApplications(invoices.map((row) => row.id)));
+        const kinds = [...new Set(applied.map((row) => String(row.type || "")))];
+        if (kinds.length > 0 && kinds.every((kind) => PAYMENT_TYPES.has(kind))) {
+          order = order || ((await ctx.swell.get(`/orders/${rec.order_id}`)) as SwellRecord);
+          const paid = order?.id ? await recordPayment(ctx, order, round2(paidInNetSuite - recorded)) : 0;
+          if (paid > 0) {
+            counts.payments = (counts.payments || 0) + 1;
+          }
+          // Also when nothing was due in Swell: the NetSuite payment is accounted for
+          changes.payment_recorded = paidInNetSuite;
+          await save(ctx.swell, rec, { payment_recorded: paidInNetSuite });
+        } else {
+          changes.payment_note =
+            kinds.length > 0
+              ? "NetSuite shows nothing due on this order's invoices, but they were settled with something other than a customer payment, such as a credit memo or a journal. The app recorded no payment in Swell. If you received money for part of it, record that payment on the Swell order."
+              : "NetSuite shows nothing due on this order's invoices, but the app found no customer payment applied to them. It recorded no payment in Swell. If you received the money, record the payment on the Swell order.";
+          await save(ctx.swell, rec, { payment_note: changes.payment_note });
         }
-        // Also when nothing was due in Swell: the NetSuite payment is accounted for
-        changes.payment_recorded = paidInNetSuite;
-        await save(ctx.swell, rec, { payment_recorded: paidInNetSuite });
       }
 
       const sentQuantity = (rec.lines || []).reduce((sum, line) => sum + line.quantity, 0);
