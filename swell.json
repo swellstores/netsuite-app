@@ -8,6 +8,32 @@
 	"documentation_url": "https://developers.swell.is/app-guides/netsuite",
 	"repository_url": "https://github.com/swellstores/netsuite-app",
 	"price_external": true,
+	"images": [
+		{
+			"id": "sales-orders",
+			"image_src": "assets/images/1-sales-orders.png",
+			"title": "Orders become NetSuite sales orders",
+			"description": "Each order goes to NetSuite when it's placed, with the buyer's account, PO number and prices."
+		},
+		{
+			"id": "invoices-shipments",
+			"image_src": "assets/images/2-invoices-shipments.png",
+			"title": "Invoices and shipments come back",
+			"description": "Each order shows its NetSuite invoices and what's due. Fulfillments become Swell shipments with tracking."
+		},
+		{
+			"id": "needs-attention",
+			"image_src": "assets/images/3-needs-attention.png",
+			"title": "Nothing lost quietly",
+			"description": "Orders NetSuite can't take are listed with the reason. Correct the cause and retry."
+		},
+		{
+			"id": "setup",
+			"image_src": "assets/images/4-setup.png",
+			"title": "Nothing to install in NetSuite",
+			"description": "The app makes a certificate for you to upload in NetSuite, then tests the connection."
+		}
+	],
 	"permissions": [
 		"write_orders",
 		"write_accounts",
