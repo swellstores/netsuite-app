@@ -1,0 +1,18 @@
+{
+  "name": "netsuite",
+  "version": "1.0.0",
+  "description": "Sync B2B orders, customers, prices and stock with NetSuite",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --build --noEmit test",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.4.x",
+    "@swell/app-types": "^1.4.2",
+    "@swell/apps-sdk": "2.0.0-alpha.0",
+    "typescript": "^5.9.3",
+    "vitest": "5.0.x"
+  }
+}

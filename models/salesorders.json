@@ -1,0 +1,289 @@
+{
+  "label": "NetSuite sales orders",
+  "description": "One record per Swell order the app sends to NetSuite, or tried to send. The app uses it to never create a sales order twice, to continue one where an attempt stopped, and to follow the sales order's invoices and fulfillments.",
+  "name_field": "name",
+  "searches": [
+    {
+      "id": "default",
+      "fields": [
+        "name",
+        "number",
+        "order_number",
+        "customer_name",
+        "customer_email",
+        "po_number"
+      ]
+    }
+  ],
+  "fields": {
+    "key": {
+      "type": "string",
+      "label": "Key",
+      "description": "order:<Swell order ID>. Unique, so each order gets one record.",
+      "required": true,
+      "unique": true,
+      "immutable": true
+    },
+    "status": {
+      "type": "string",
+      "label": "Status",
+      "enum": [
+        "pending",
+        "sent",
+        "failed",
+        "skipped",
+        "resolved"
+      ],
+      "default": "pending"
+    },
+    "source": {
+      "type": "string",
+      "label": "Started by",
+      "description": "The store event or dashboard action that asked for the sales order."
+    },
+    "name": {
+      "type": "string",
+      "label": "Name",
+      "description": "The sales order number once NetSuite has assigned one, the Swell order until then."
+    },
+    "order_id": {
+      "type": "objectid",
+      "label": "Order ID"
+    },
+    "order": {
+      "type": "link",
+      "label": "Order",
+      "model": "orders",
+      "key": "order_id"
+    },
+    "order_number": {
+      "type": "string",
+      "label": "Order"
+    },
+    "account_id": {
+      "type": "objectid",
+      "label": "Customer ID"
+    },
+    "account": {
+      "type": "link",
+      "label": "Customer",
+      "model": "accounts",
+      "key": "account_id"
+    },
+    "customer_name": {
+      "type": "string",
+      "label": "Customer"
+    },
+    "customer_email": {
+      "type": "string",
+      "label": "Customer e-mail"
+    },
+    "po_number": {
+      "type": "string",
+      "label": "PO number"
+    },
+    "amount": {
+      "type": "float",
+      "label": "Order total",
+      "scale": 2
+    },
+    "currency": {
+      "type": "string",
+      "label": "Currency"
+    },
+    "customer_id": {
+      "type": "string",
+      "label": "NetSuite customer ID"
+    },
+    "netsuite_id": {
+      "type": "string",
+      "label": "NetSuite ID"
+    },
+    "number": {
+      "type": "string",
+      "label": "Sales order",
+      "description": "The number NetSuite assigned (tranid)."
+    },
+    "netsuite_status": {
+      "type": "string",
+      "label": "Status in NetSuite",
+      "description": "As it was when the app last read it."
+    },
+    "netsuite_total": {
+      "type": "float",
+      "label": "Total in NetSuite",
+      "scale": 2,
+      "description": "With NetSuite's tax."
+    },
+    "netsuite_url": {
+      "type": "string",
+      "label": "NetSuite link"
+    },
+    "total_note": {
+      "type": "string",
+      "label": "Total check"
+    },
+    "lines": {
+      "type": "array",
+      "label": "Lines",
+      "value_type": "object",
+      "description": "The order's items and the NetSuite items they were sent as.",
+      "fields": {
+        "order_item_id": {
+          "type": "objectid",
+          "label": "Order item"
+        },
+        "item_id": {
+          "type": "string",
+          "label": "NetSuite item ID"
+        },
+        "sku": {
+          "type": "string",
+          "label": "SKU"
+        },
+        "quantity": {
+          "type": "int",
+          "label": "Quantity"
+        }
+      }
+    },
+    "invoices": {
+      "type": "array",
+      "label": "Invoices",
+      "value_type": "object",
+      "fields": {
+        "id": {
+          "type": "string",
+          "label": "NetSuite ID"
+        },
+        "number": {
+          "type": "string",
+          "label": "Number"
+        },
+        "date": {
+          "type": "string",
+          "label": "Date"
+        },
+        "date_due": {
+          "type": "string",
+          "label": "Due"
+        },
+        "total": {
+          "type": "float",
+          "label": "Total",
+          "scale": 2
+        },
+        "unpaid": {
+          "type": "float",
+          "label": "Amount due",
+          "scale": 2
+        },
+        "status": {
+          "type": "string",
+          "label": "Status"
+        }
+      }
+    },
+    "fulfillments": {
+      "type": "array",
+      "label": "Fulfillments",
+      "value_type": "object",
+      "fields": {
+        "id": {
+          "type": "string",
+          "label": "NetSuite ID"
+        },
+        "number": {
+          "type": "string",
+          "label": "Number"
+        },
+        "date": {
+          "type": "string",
+          "label": "Date"
+        },
+        "tracking": {
+          "type": "string",
+          "label": "Tracking"
+        },
+        "shipment_id": {
+          "type": "objectid",
+          "label": "Swell shipment"
+        },
+        "note": {
+          "type": "string",
+          "label": "Note"
+        }
+      }
+    },
+    "invoiced_amount": {
+      "type": "float",
+      "label": "Invoiced",
+      "scale": 2
+    },
+    "unpaid_amount": {
+      "type": "float",
+      "label": "Amount due",
+      "scale": 2
+    },
+    "payment_recorded": {
+      "type": "float",
+      "label": "Payment recorded in Swell",
+      "scale": 2
+    },
+    "open": {
+      "type": "bool",
+      "label": "Followed",
+      "description": "True while the app reads the sales order's invoices and fulfillments.",
+      "default": false
+    },
+    "cancel": {
+      "type": "string",
+      "label": "Cancellation",
+      "enum": [
+        "requested",
+        "closed",
+        "kept"
+      ],
+      "description": "requested: the Swell order was canceled and the sales order is to be closed."
+    },
+    "problem": {
+      "type": "string",
+      "label": "Problem"
+    },
+    "problem_code": {
+      "type": "string",
+      "label": "Problem code"
+    },
+    "attempts": {
+      "type": "int",
+      "label": "Attempts",
+      "default": 0
+    },
+    "date_attempted": {
+      "type": "date",
+      "label": "Last attempt"
+    },
+    "date_submitted": {
+      "type": "date",
+      "label": "Submitted",
+      "description": "Set while a create request to NetSuite has no answer yet."
+    },
+    "date_pending": {
+      "type": "date",
+      "label": "Waiting since",
+      "description": "Set while the record waits for NetSuite. After a day of waiting it is listed under Needs attention."
+    },
+    "date_sent": {
+      "type": "date",
+      "label": "Sent"
+    },
+    "date_checked": {
+      "type": "date",
+      "label": "Last read from NetSuite"
+    },
+    "locked_until": {
+      "type": "date",
+      "label": "Locked until"
+    }
+  }
+}

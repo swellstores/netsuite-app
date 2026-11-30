@@ -1,0 +1,44 @@
+{
+  "description": "The customer's NetSuite record and what NetSuite decides for them. Written by the app; changes made here are replaced on the next sync.",
+  "fields": {
+    "customer_id": {
+      "type": "string",
+      "label": "NetSuite customer ID"
+    },
+    "linked_by": {
+      "type": "string",
+      "label": "Linked by",
+      "enum": [
+        "created",
+        "external_id",
+        "email"
+      ],
+      "description": "created: the app created the NetSuite customer. email: an existing NetSuite customer with the business account's e-mail address; its contact details stay as NetSuite has them."
+    },
+    "terms": {
+      "type": "string",
+      "label": "Payment terms",
+      "description": "From NetSuite."
+    },
+    "credit_limit": {
+      "type": "float",
+      "label": "Credit limit",
+      "scale": 2,
+      "description": "From NetSuite."
+    },
+    "price_level": {
+      "type": "string",
+      "label": "Price level",
+      "description": "From NetSuite. Sets the customer group."
+    },
+    "fingerprint": {
+      "type": "string",
+      "label": "Last synced",
+      "description": "What the app last wrote on either side, so its own write is not taken for a change."
+    },
+    "date_synced": {
+      "type": "date",
+      "label": "Synced"
+    }
+  }
+}

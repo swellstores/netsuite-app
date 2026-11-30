@@ -1,0 +1,118 @@
+{
+  "label": "Connection",
+  "position": 1,
+  "description": "Connect your NetSuite account with OAuth 2.0 client credentials. Choose **Create certificate**, then follow the steps in the guide: in NetSuite, create an integration record with the client credentials grant, and upload the certificate under Setup > Integration > Manage Authentication > OAuth 2.0 Client Credentials (M2M) Setup. Paste the account ID, client ID and certificate ID here, save, and choose **Test connection**.",
+  "fields": [
+    {
+      "id": "account_id",
+      "label": "Account ID",
+      "type": "short_text",
+      "description": "Your NetSuite account ID, under Setup > Company > Company Information. A sandbox ends in _SB1 or similar, for example 1234567_SB1.",
+      "placeholder": "For example: 1234567 or 1234567_SB1",
+      "admin_span": 2
+    },
+    {
+      "id": "client_id",
+      "label": "Client ID",
+      "type": "short_text",
+      "description": "The consumer key of the integration record, shown once when you save it in NetSuite.",
+      "admin_span": 2
+    },
+    {
+      "id": "certificate_id",
+      "label": "Certificate ID",
+      "type": "short_text",
+      "description": "Shown in NetSuite's OAuth 2.0 Client Credentials (M2M) Setup after you upload the certificate.",
+      "admin_span": 2
+    },
+    {
+      "id": "create-certificate",
+      "label": "Create certificate",
+      "type": "action",
+      "function": "create-certificate",
+      "loading_label": "Creating…",
+      "hint": "Makes a new key pair for this store and shows the certificate to upload in NetSuite. A certificate made before stops working once you replace it in NetSuite"
+    },
+    {
+      "id": "certificate",
+      "label": "Certificate to upload in NetSuite",
+      "type": "long_text",
+      "description": "Copy all of it, including the BEGIN and END lines, into a file named swell.pem, and upload that file in NetSuite's M2M setup. Filled in by Create certificate.",
+      "readonly": true,
+      "admin_span": 4
+    },
+    {
+      "id": "private_key",
+      "label": "Private key",
+      "type": "secret",
+      "description": "Made by Create certificate and kept by the app. It signs each request for an access token. Leave it as it is.",
+      "admin_span": 4
+    },
+    {
+      "id": "company",
+      "label": "Connected account",
+      "type": "short_text",
+      "description": "Filled in by Test connection.",
+      "readonly": true,
+      "placeholder": "Not tested yet",
+      "admin_span": 2
+    },
+    {
+      "id": "test-connection",
+      "label": "Test connection",
+      "type": "action",
+      "function": "test-connection",
+      "loading_label": "Testing…",
+      "hint": "Checks the connection with NetSuite and lists the subsidiaries, locations, price levels and terms with their IDs"
+    },
+    {
+      "id": "last_checked",
+      "label": "Last checked NetSuite",
+      "type": "short_text",
+      "description": "When the last check for changes began. The next one reads what changed since, with ten minutes to spare. Filled in by the app.",
+      "readonly": true,
+      "placeholder": "Not yet",
+      "admin_span": 2
+    },
+    {
+      "id": "enabled",
+      "label": "Sync with NetSuite",
+      "type": "toggle",
+      "description": "While this is on, orders are sent to NetSuite and changes come back from NetSuite every 15 minutes. The buttons work either way.",
+      "default": false
+    }
+  ],
+  "actions": [
+    {
+      "id": "retry-failed",
+      "label": "Retry failed orders",
+      "function": "send-orders",
+      "loading_label": "Starting…",
+      "hint": "Tries again to send every order listed under Needs attention",
+      "modal": {
+        "title": "Retry failed orders",
+        "description": "Tries again to send every order listed under Orders > NetSuite sales orders > Needs attention, and finishes the ones that were interrupted. Use it after you corrected what stopped them, for example the connection or a SKU. An order that is in NetSuite is never sent twice.",
+        "submit_label": "Retry"
+      }
+    },
+    {
+      "id": "pull-now",
+      "label": "Get changes from NetSuite now",
+      "function": "pull-changes",
+      "loading_label": "Starting…",
+      "hint": "Runs the 15-minute check right away"
+    },
+    {
+      "id": "full-sync",
+      "label": "Sync all prices and stock",
+      "function": "pull-changes",
+      "loading_label": "Starting…",
+      "hint": "Reads every NetSuite item and customer the app syncs, not only the ones that changed",
+      "modal": {
+        "title": "Sync all prices and stock",
+        "description": "Reads every NetSuite item whose SKU matches a Swell product or variant, and sets its group prices and stock in Swell. Also reads every NetSuite customer linked to a Swell account. Large catalogs take a few minutes; the progress is under NetSuite pulls.",
+        "submit_label": "Start"
+      }
+    }
+  ]
+}

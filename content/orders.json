@@ -1,0 +1,82 @@
+{
+  "collection": "orders",
+  "fields": [
+    {
+      "id": "salesorder",
+      "label": "NetSuite sales order",
+      "type": "lookup",
+      "model": "apps/netsuite/salesorders",
+      "key": "salesorder_id",
+      "readonly": true
+    },
+    {
+      "id": "netsuite_number",
+      "label": "NetSuite sales order",
+      "type": "short_text",
+      "readonly": true
+    },
+    {
+      "id": "netsuite_status",
+      "label": "NetSuite status",
+      "type": "short_text",
+      "readonly": true
+    }
+  ],
+  "views": [
+    {
+      "id": "list",
+      "fields": [
+        {
+          "id": "netsuite_number",
+          "label": "NetSuite"
+        },
+        {
+          "id": "netsuite_status",
+          "label": "NetSuite status"
+        }
+      ],
+      "bulk_actions": [
+        {
+          "id": "send-selected",
+          "label": "Send to NetSuite",
+          "function": "send-orders",
+          "loading_label": "Starting\u2026",
+          "modal": {
+            "title": "Send to NetSuite",
+            "description": "Sends each selected order to NetSuite as a sales order, if it has none yet. An order that is in NetSuite is never sent twice. The results appear under Orders > NetSuite sales orders.",
+            "submit_label": "Send"
+          }
+        }
+      ]
+    },
+    {
+      "id": "edit",
+      "extra_actions": [
+        {
+          "id": "send-order",
+          "label": "Send to NetSuite",
+          "function": "send-orders",
+          "loading_label": "Sending\u2026",
+          "hint": "Sends this order to NetSuite now, or retries it. An order that is in NetSuite is never sent twice"
+        }
+      ],
+      "tabs": [
+        {
+          "id": "netsuite",
+          "label": "NetSuite",
+          "fields": [
+            {
+              "id": "salesorder"
+            },
+            {
+              "id": "netsuite_number"
+            },
+            {
+              "id": "netsuite_status"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

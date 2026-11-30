@@ -1,0 +1,249 @@
+{
+  "collection": "pulls",
+  "label": "NetSuite pulls",
+  "description": "Each check of NetSuite that changed something in Swell, or met a problem.",
+  "fields": [
+    {
+      "id": "name",
+      "label": "Check",
+      "type": "short_text",
+      "readonly": true
+    },
+    {
+      "id": "kind",
+      "label": "Kind",
+      "type": "select",
+      "readonly": true,
+      "options": [
+        {
+          "value": "changes",
+          "label": "Changes"
+        },
+        {
+          "value": "full",
+          "label": "Full sync"
+        }
+      ]
+    },
+    {
+      "id": "status",
+      "label": "Status",
+      "type": "select",
+      "readonly": true,
+      "options": [
+        {
+          "value": "running",
+          "label": "Running"
+        },
+        {
+          "value": "done",
+          "label": "Done"
+        },
+        {
+          "value": "failed",
+          "label": "Stopped"
+        }
+      ]
+    },
+    {
+      "id": "customers",
+      "label": "Customers updated",
+      "type": "integer",
+      "readonly": true
+    },
+    {
+      "id": "prices",
+      "label": "Products with new prices",
+      "type": "integer",
+      "readonly": true
+    },
+    {
+      "id": "stock",
+      "label": "Stock levels changed",
+      "type": "integer",
+      "readonly": true
+    },
+    {
+      "id": "invoices",
+      "label": "Orders with new invoices",
+      "type": "integer",
+      "readonly": true
+    },
+    {
+      "id": "shipments",
+      "label": "Shipments created",
+      "type": "integer",
+      "readonly": true
+    },
+    {
+      "id": "payments",
+      "label": "Payments recorded",
+      "type": "integer",
+      "readonly": true
+    },
+    {
+      "id": "unmatched",
+      "label": "SKUs not in Swell",
+      "type": "tags",
+      "readonly": true
+    },
+    {
+      "id": "errors",
+      "label": "Problems",
+      "type": "tags",
+      "readonly": true
+    },
+    {
+      "id": "window_minutes",
+      "label": "Looked back (minutes)",
+      "type": "integer",
+      "readonly": true
+    },
+    {
+      "id": "source",
+      "label": "Started by",
+      "type": "short_text",
+      "readonly": true
+    },
+    {
+      "id": "date_started",
+      "label": "Started",
+      "type": "datetime",
+      "readonly": true
+    },
+    {
+      "id": "date_finished",
+      "label": "Finished",
+      "type": "datetime",
+      "readonly": true
+    }
+  ],
+  "views": [
+    {
+      "id": "list",
+      "nav": {
+        "label": "NetSuite pulls",
+        "parent": "orders"
+      },
+      "sort": "date_created desc",
+      "tabs": [
+        {
+          "id": "problems",
+          "label": "With problems",
+          "query": {
+            "$or": [
+              {
+                "status": "failed"
+              },
+              {
+                "errors.0": {
+                  "$exists": true
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "fields": [
+        {
+          "id": "name"
+        },
+        {
+          "id": "status"
+        },
+        {
+          "id": "customers"
+        },
+        {
+          "id": "prices"
+        },
+        {
+          "id": "stock"
+        },
+        {
+          "id": "invoices"
+        },
+        {
+          "id": "shipments"
+        },
+        {
+          "id": "date_finished"
+        }
+      ]
+    },
+    {
+      "id": "edit",
+      "fields": [
+        {
+          "type": "field_row",
+          "fields": [
+            {
+              "id": "kind",
+              "admin_span": 1
+            },
+            {
+              "id": "status",
+              "admin_span": 1
+            },
+            {
+              "id": "date_started",
+              "admin_span": 1
+            },
+            {
+              "id": "date_finished",
+              "admin_span": 1
+            }
+          ]
+        },
+        {
+          "type": "field_row",
+          "fields": [
+            {
+              "id": "customers",
+              "admin_span": 1
+            },
+            {
+              "id": "prices",
+              "admin_span": 1
+            },
+            {
+              "id": "stock",
+              "admin_span": 1
+            },
+            {
+              "id": "invoices",
+              "admin_span": 1
+            }
+          ]
+        },
+        {
+          "type": "field_row",
+          "fields": [
+            {
+              "id": "shipments",
+              "admin_span": 1
+            },
+            {
+              "id": "payments",
+              "admin_span": 1
+            },
+            {
+              "id": "window_minutes",
+              "admin_span": 1
+            },
+            {
+              "id": "source",
+              "admin_span": 1
+            }
+          ]
+        },
+        {
+          "id": "errors"
+        },
+        {
+          "id": "unmatched"
+        }
+      ]
+    }
+  ]
+}

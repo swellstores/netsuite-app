@@ -1,0 +1,13 @@
+{
+  "description": "The NetSuite item the product or variant is matched to by SKU.",
+  "fields": {
+    "item_id": {
+      "type": "string",
+      "label": "NetSuite item ID"
+    },
+    "date_synced": {
+      "type": "date",
+      "label": "Synced from NetSuite"
+    }
+  }
+}

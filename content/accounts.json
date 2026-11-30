@@ -1,0 +1,77 @@
+{
+  "collection": "accounts",
+  "fields": [
+    {
+      "id": "customer_id",
+      "label": "NetSuite customer ID",
+      "type": "short_text",
+      "readonly": true
+    },
+    {
+      "id": "terms",
+      "label": "Payment terms",
+      "type": "short_text",
+      "readonly": true
+    },
+    {
+      "id": "credit_limit",
+      "label": "Credit limit",
+      "type": "currency",
+      "readonly": true
+    },
+    {
+      "id": "price_level",
+      "label": "Price level",
+      "type": "short_text",
+      "readonly": true
+    },
+    {
+      "id": "date_synced",
+      "label": "Synced with NetSuite",
+      "type": "datetime",
+      "readonly": true
+    }
+  ],
+  "views": [
+    {
+      "id": "edit",
+      "tabs": [
+        {
+          "id": "netsuite",
+          "label": "NetSuite",
+          "fields": [
+            {
+              "type": "field_row",
+              "fields": [
+                {
+                  "id": "customer_id",
+                  "admin_span": 2
+                },
+                {
+                  "id": "price_level",
+                  "admin_span": 2
+                }
+              ]
+            },
+            {
+              "type": "field_row",
+              "fields": [
+                {
+                  "id": "terms",
+                  "admin_span": 2
+                },
+                {
+                  "id": "credit_limit",
+                  "admin_span": 2
+                }
+              ]
+            },
+            {
+              "id": "date_synced"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

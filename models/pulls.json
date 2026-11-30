@@ -1,0 +1,100 @@
+{
+  "label": "NetSuite pulls",
+  "description": "One record per check of NetSuite that changed something in Swell or met a problem: what it read, what it changed, and the SKUs it could not match. Checks that change nothing are not kept.",
+  "name_field": "name",
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "Name"
+    },
+    "kind": {
+      "type": "string",
+      "label": "Kind",
+      "enum": [
+        "changes",
+        "full"
+      ],
+      "default": "changes"
+    },
+    "source": {
+      "type": "string",
+      "label": "Started by"
+    },
+    "status": {
+      "type": "string",
+      "label": "Status",
+      "enum": [
+        "running",
+        "done",
+        "failed"
+      ],
+      "default": "running"
+    },
+    "slot": {
+      "type": "string",
+      "label": "Slot",
+      "description": "running while the pull runs. Unique, so only one pull runs at a time.",
+      "unique": true
+    },
+    "window_minutes": {
+      "type": "int",
+      "label": "Looked back (minutes)"
+    },
+    "since": {
+      "type": "date",
+      "label": "Changes since"
+    },
+    "customers": {
+      "type": "int",
+      "label": "Customers updated",
+      "default": 0
+    },
+    "prices": {
+      "type": "int",
+      "label": "Products with new prices",
+      "default": 0
+    },
+    "stock": {
+      "type": "int",
+      "label": "Stock levels changed",
+      "default": 0
+    },
+    "invoices": {
+      "type": "int",
+      "label": "Invoices read",
+      "default": 0
+    },
+    "shipments": {
+      "type": "int",
+      "label": "Shipments created",
+      "default": 0
+    },
+    "payments": {
+      "type": "int",
+      "label": "Payments recorded",
+      "default": 0
+    },
+    "unmatched": {
+      "type": "array",
+      "label": "SKUs not in Swell",
+      "value_type": "string"
+    },
+    "errors": {
+      "type": "array",
+      "label": "Errors",
+      "value_type": "string"
+    },
+    "date_started": {
+      "type": "date",
+      "label": "Started"
+    },
+    "date_finished": {
+      "type": "date",
+      "label": "Finished"
+    },
+    "locked_until": {
+      "type": "date",
+      "label": "Locked until"
+    }
+  }
+}

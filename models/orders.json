@@ -1,0 +1,23 @@
+{
+  "description": "Adds the order's NetSuite sales order as a link, so it can be shown on the order and expanded through the API.",
+  "fields": {
+    "salesorder_id": {
+      "type": "objectid",
+      "label": "NetSuite sales order record"
+    },
+    "salesorder": {
+      "type": "link",
+      "label": "NetSuite sales order",
+      "model": "apps/netsuite/salesorders",
+      "key": "salesorder_id"
+    },
+    "netsuite_number": {
+      "type": "string",
+      "label": "NetSuite sales order"
+    },
+    "netsuite_status": {
+      "type": "string",
+      "label": "NetSuite status"
+    }
+  }
+}

@@ -1,0 +1,561 @@
+{
+  "collection": "salesorders",
+  "label": "NetSuite sales orders",
+  "description": "Swell orders sent to NetSuite as sales orders, and the ones that could not be sent, with their invoices and fulfillments.",
+  "fields": [
+    {
+      "id": "number",
+      "label": "Sales order",
+      "type": "short_text",
+      "readonly": true
+    },
+    {
+      "id": "status",
+      "label": "Status",
+      "type": "select",
+      "readonly": true,
+      "options": [
+        {
+          "value": "sent",
+          "label": "In NetSuite"
+        },
+        {
+          "value": "pending",
+          "label": "In progress"
+        },
+        {
+          "value": "failed",
+          "label": "Needs attention"
+        },
+        {
+          "value": "skipped",
+          "label": "Skipped"
+        },
+        {
+          "value": "resolved",
+          "label": "Resolved by hand"
+        }
+      ]
+    },
+    {
+      "id": "order_number",
+      "label": "Order",
+      "type": "short_text",
+      "readonly": true
+    },
+    {
+      "id": "order",
+      "label": "Order",
+      "type": "lookup",
+      "model": "orders",
+      "key": "order_id",
+      "readonly": true
+    },
+    {
+      "id": "customer_name",
+      "label": "Customer",
+      "type": "short_text",
+      "readonly": true
+    },
+    {
+      "id": "customer_email",
+      "label": "Customer e-mail",
+      "type": "short_text",
+      "readonly": true
+    },
+    {
+      "id": "po_number",
+      "label": "PO number",
+      "type": "short_text",
+      "readonly": true
+    },
+    {
+      "id": "amount",
+      "label": "Order total",
+      "type": "currency",
+      "readonly": true
+    },
+    {
+      "id": "currency",
+      "label": "Currency",
+      "type": "short_text",
+      "readonly": true
+    },
+    {
+      "id": "netsuite_status",
+      "label": "Status in NetSuite",
+      "type": "short_text",
+      "readonly": true
+    },
+    {
+      "id": "netsuite_total",
+      "label": "Total in NetSuite",
+      "type": "currency",
+      "readonly": true
+    },
+    {
+      "id": "total_note",
+      "label": "Total check",
+      "type": "long_text",
+      "readonly": true
+    },
+    {
+      "id": "customer_id",
+      "label": "NetSuite customer ID",
+      "type": "short_text",
+      "readonly": true
+    },
+    {
+      "id": "invoiced_amount",
+      "label": "Invoiced",
+      "type": "currency",
+      "readonly": true
+    },
+    {
+      "id": "unpaid_amount",
+      "label": "Amount due",
+      "type": "currency",
+      "readonly": true
+    },
+    {
+      "id": "payment_recorded",
+      "label": "Payment recorded in Swell",
+      "type": "currency",
+      "readonly": true
+    },
+    {
+      "id": "invoices",
+      "label": "Invoices",
+      "type": "collection",
+      "readonly": true,
+      "item_label": "invoice",
+      "fields": [
+        {
+          "id": "number",
+          "label": "Number",
+          "type": "short_text",
+          "readonly": true
+        },
+        {
+          "id": "date",
+          "label": "Date",
+          "type": "short_text",
+          "readonly": true
+        },
+        {
+          "id": "date_due",
+          "label": "Due",
+          "type": "short_text",
+          "readonly": true
+        },
+        {
+          "id": "total",
+          "label": "Total",
+          "type": "currency",
+          "readonly": true
+        },
+        {
+          "id": "unpaid",
+          "label": "Amount due",
+          "type": "currency",
+          "readonly": true
+        },
+        {
+          "id": "status",
+          "label": "Status",
+          "type": "short_text",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "id": "fulfillments",
+      "label": "Fulfillments",
+      "type": "collection",
+      "readonly": true,
+      "item_label": "fulfillment",
+      "fields": [
+        {
+          "id": "number",
+          "label": "Number",
+          "type": "short_text",
+          "readonly": true
+        },
+        {
+          "id": "date",
+          "label": "Date",
+          "type": "short_text",
+          "readonly": true
+        },
+        {
+          "id": "tracking",
+          "label": "Tracking",
+          "type": "short_text",
+          "readonly": true
+        },
+        {
+          "id": "note",
+          "label": "Note",
+          "type": "short_text",
+          "readonly": true
+        }
+      ]
+    },
+    {
+      "id": "cancel",
+      "label": "Cancellation",
+      "type": "select",
+      "readonly": true,
+      "options": [
+        {
+          "value": "requested",
+          "label": "Closing"
+        },
+        {
+          "value": "closed",
+          "label": "Closed"
+        },
+        {
+          "value": "kept",
+          "label": "Left open"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "label": "Problem",
+      "type": "long_text",
+      "readonly": true
+    },
+    {
+      "id": "attempts",
+      "label": "Attempts",
+      "type": "integer",
+      "readonly": true
+    },
+    {
+      "id": "date_attempted",
+      "label": "Last attempt",
+      "type": "datetime",
+      "readonly": true
+    },
+    {
+      "id": "date_sent",
+      "label": "Sent",
+      "type": "datetime",
+      "readonly": true
+    },
+    {
+      "id": "date_checked",
+      "label": "Last read from NetSuite",
+      "type": "datetime",
+      "readonly": true
+    },
+    {
+      "id": "source",
+      "label": "Started by",
+      "type": "short_text",
+      "readonly": true
+    }
+  ],
+  "views": [
+    {
+      "id": "list",
+      "nav": {
+        "label": "NetSuite sales orders",
+        "parent": "orders"
+      },
+      "sort": "date_created desc",
+      "tabs": [
+        {
+          "id": "attention",
+          "label": "Needs attention",
+          "query": {
+            "status": "failed"
+          }
+        },
+        {
+          "id": "sent",
+          "label": "In NetSuite",
+          "query": {
+            "status": "sent"
+          }
+        },
+        {
+          "id": "open",
+          "label": "Awaiting invoice or shipment",
+          "query": {
+            "status": "sent",
+            "open": true
+          }
+        },
+        {
+          "id": "skipped",
+          "label": "Skipped",
+          "query": {
+            "status": {
+              "$in": [
+                "skipped",
+                "resolved"
+              ]
+            }
+          }
+        }
+      ],
+      "fields": [
+        {
+          "id": "number"
+        },
+        {
+          "id": "order_number"
+        },
+        {
+          "id": "customer_name"
+        },
+        {
+          "id": "po_number"
+        },
+        {
+          "id": "amount",
+          "type": "currency"
+        },
+        {
+          "id": "status"
+        },
+        {
+          "id": "netsuite_status"
+        },
+        {
+          "id": "problem",
+          "truncated": 60
+        },
+        {
+          "id": "date_created",
+          "label": "Created",
+          "type": "datetime"
+        }
+      ],
+      "bulk_actions": [
+        {
+          "id": "retry-selected",
+          "label": "Retry",
+          "function": "send-orders",
+          "loading_label": "Starting\u2026",
+          "modal": {
+            "title": "Retry the selected orders",
+            "description": "Tries again to send the selected orders to NetSuite, finishes the ones that were interrupted, and closes the sales orders of canceled orders. An order that is in NetSuite is never sent twice.",
+            "submit_label": "Retry"
+          }
+        }
+      ]
+    },
+    {
+      "id": "edit",
+      "fields": [
+        {
+          "type": "field_row",
+          "fields": [
+            {
+              "id": "number",
+              "admin_span": 1
+            },
+            {
+              "id": "status",
+              "admin_span": 1
+            },
+            {
+              "id": "netsuite_status",
+              "admin_span": 1
+            },
+            {
+              "id": "amount",
+              "admin_span": 1
+            }
+          ]
+        },
+        {
+          "id": "problem",
+          "conditions": {
+            "problem": {
+              "$exists": true,
+              "$ne": null
+            }
+          }
+        },
+        {
+          "id": "total_note",
+          "conditions": {
+            "total_note": {
+              "$exists": true,
+              "$ne": null
+            }
+          }
+        },
+        {
+          "type": "field_row",
+          "fields": [
+            {
+              "id": "order",
+              "admin_span": 2
+            },
+            {
+              "id": "customer_name",
+              "admin_span": 2
+            }
+          ]
+        },
+        {
+          "type": "field_row",
+          "fields": [
+            {
+              "id": "po_number",
+              "admin_span": 1
+            },
+            {
+              "id": "netsuite_total",
+              "admin_span": 1
+            },
+            {
+              "id": "invoiced_amount",
+              "admin_span": 1
+            },
+            {
+              "id": "unpaid_amount",
+              "admin_span": 1
+            }
+          ]
+        },
+        {
+          "id": "invoices"
+        },
+        {
+          "id": "fulfillments"
+        },
+        {
+          "id": "cancel",
+          "conditions": {
+            "cancel": {
+              "$exists": true,
+              "$ne": null
+            }
+          }
+        },
+        {
+          "id": "payment_recorded",
+          "conditions": {
+            "payment_recorded": {
+              "$gt": 0
+            }
+          }
+        },
+        {
+          "type": "field_row",
+          "fields": [
+            {
+              "id": "customer_email",
+              "admin_span": 2
+            },
+            {
+              "id": "customer_id",
+              "admin_span": 2
+            }
+          ]
+        },
+        {
+          "type": "field_row",
+          "fields": [
+            {
+              "id": "attempts",
+              "admin_span": 1
+            },
+            {
+              "id": "date_attempted",
+              "admin_span": 1
+            },
+            {
+              "id": "date_sent",
+              "admin_span": 1
+            },
+            {
+              "id": "date_checked",
+              "admin_span": 1
+            }
+          ]
+        },
+        {
+          "id": "source"
+        }
+      ],
+      "actions": [
+        {
+          "id": "view-in-netsuite",
+          "label": "View in NetSuite",
+          "link": "{netsuite_url}",
+          "target": "blank",
+          "conditions": {
+            "netsuite_url": {
+              "$exists": true,
+              "$ne": null
+            }
+          }
+        }
+      ],
+      "extra_actions": [
+        {
+          "id": "retry",
+          "label": "Retry",
+          "function": "send-orders",
+          "loading_label": "Trying again\u2026",
+          "hint": "Tries again to send this order to NetSuite, or to close its sales order",
+          "conditions": {
+            "$or": [
+              {
+                "status": {
+                  "$in": [
+                    "failed",
+                    "pending"
+                  ]
+                }
+              },
+              {
+                "cancel": "requested"
+              }
+            ]
+          }
+        },
+        {
+          "id": "resolve",
+          "label": "Mark as resolved",
+          "function": "resolve",
+          "conditions": {
+            "$or": [
+              {
+                "status": {
+                  "$in": [
+                    "failed",
+                    "pending"
+                  ]
+                }
+              },
+              {
+                "cancel": "requested"
+              }
+            ]
+          },
+          "modal": {
+            "title": "Mark as resolved",
+            "description": "Use this after you entered the sales order in NetSuite by hand, or decided that none is needed. The app will not send it and stops listing it under Needs attention.",
+            "submit_label": "Mark as resolved",
+            "fields": [
+              {
+                "id": "number",
+                "label": "Sales order number in NetSuite (optional)",
+                "type": "short_text"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

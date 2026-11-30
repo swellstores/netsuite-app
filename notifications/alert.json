@@ -1,0 +1,18 @@
+{
+  "collection": "alerts",
+  "label": "NetSuite needs attention",
+  "description": "Tells the store's administrators that NetSuite refuses the connection, or that orders could not be sent. One e-mail per incident, not one per order.",
+  "method": "email",
+  "admin": true,
+  "event": "created",
+  "new": true,
+  "subject": "Action needed: {% if key == 'connection' %}NetSuite is not accepting requests from {{ store.name }}{% else %}an order from {{ store.name }} could not be sent to NetSuite{% endif %}",
+  "sample": {
+    "key": "orders",
+    "message": "NetSuite has no active item with the item name/number WIDGET-12. Correct the SKU in Swell or the item in NetSuite, then retry.",
+    "subject": "Order 1042",
+    "count": 1,
+    "date_last_seen": "2026-12-01T12:00:00.000Z",
+    "app_id": "000000000000000000000000"
+  }
+}
