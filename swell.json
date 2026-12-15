@@ -2,7 +2,7 @@
 	"id": "netsuite",
 	"name": "NetSuite",
 	"type": "integration",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"description": "B2B orders, customers, prices and stock synced with NetSuite",
 	"support_email": "support@swell.is",
 	"documentation_url": "https://developers.swell.is/app-guides/netsuite",
