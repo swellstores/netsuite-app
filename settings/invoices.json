@@ -1,7 +1,7 @@
 {
   "label": "Invoices and shipments",
   "position": 5,
-  "description": "Every 15 minutes the app reads the invoices and item fulfillments of the sales orders it created, and shows them on the Swell order.",
+  "description": "Read from NetSuite every 15 minutes and shown on the Swell order",
   "fields": [
     {
       "id": "shipments",
@@ -14,14 +14,14 @@
       "id": "payments",
       "label": "Record the payment in Swell when a NetSuite invoice is paid",
       "type": "toggle",
-      "description": "For orders on payment terms: once nothing is due on the order's NetSuite invoices and they were settled by customer payments or deposits, the payment is recorded on the Swell order with the manual method below. Invoices settled another way, such as with a credit memo, are noted on the record and no payment is recorded.",
+      "description": "For orders on payment terms, once their NetSuite invoices are settled by customer payments or deposits. Invoices settled another way, like with a credit memo, are only noted on the order.",
       "default": false
     },
     {
       "id": "payment_method",
       "label": "Record payments as",
       "type": "short_text",
-      "description": "The ID of a manual payment method under Settings > Payments, such as your method for payment terms. Required for recording payments. Never a card or store credit, which would charge the customer.",
+      "description": "ID of a manual payment method under Settings > Payments. Required to record payments. Never a card or store credit, which would charge the customer.",
       "placeholder": "For example: net_terms",
       "admin_span": 2
     }

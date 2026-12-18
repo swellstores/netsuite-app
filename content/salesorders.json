@@ -1,7 +1,6 @@
 {
   "collection": "salesorders",
   "label": "NetSuite sales orders",
-  "description": "Swell orders sent to NetSuite as sales orders, and the ones that could not be sent, with their invoices and fulfillments.",
   "fields": [
     {
       "id": "number",
@@ -559,7 +558,7 @@
           },
           "modal": {
             "title": "Mark as resolved",
-            "description": "Use this after you entered the sales order in NetSuite by hand, or decided that none is needed. The app will not send it and stops listing it under Needs attention.",
+            "description": "For a sales order you entered in NetSuite by hand, or one that isn't needed. The app won't send it and stops listing it under Needs attention.",
             "submit_label": "Mark as resolved",
             "fields": [
               {

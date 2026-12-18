@@ -1,7 +1,7 @@
 {
   "label": "Orders",
   "position": 2,
-  "description": "How Swell orders become NetSuite sales orders. Items are matched by SKU. The sales order carries the price the buyer saw, the PO number, the shipping charge and the Swell order's ID as its external ID, so it is never created twice. NetSuite calculates the tax: if your store's prices include tax, the app sends the amounts without it. Test connection lists the IDs to use below.",
+  "description": "Items are matched by SKU. NetSuite calculates the tax: if your store's prices include tax, the app sends the amounts without it. Test connection lists the IDs to use below.",
   "fields": [
     {
       "id": "send_on",
@@ -12,7 +12,6 @@
         { "value": "paid", "label": "When they are paid" }
       ],
       "default": "submitted",
-      "description": "Orders on payment terms are usually sent when they are placed, so the warehouse can start at once.",
       "admin_span": 2
     },
     {
@@ -49,28 +48,26 @@
       "id": "location",
       "label": "Location ID",
       "type": "short_text",
-      "description": "Optional. The NetSuite location that fulfills Swell orders.",
+      "description": "The NetSuite location that fulfills Swell orders",
       "admin_span": 1
     },
     {
       "id": "department",
       "label": "Department ID",
       "type": "short_text",
-      "description": "Optional.",
       "admin_span": 1
     },
     {
       "id": "class",
       "label": "Class ID",
       "type": "short_text",
-      "description": "Optional.",
       "admin_span": 1
     },
     {
       "id": "ship_methods",
       "label": "Shipping methods",
       "type": "collection",
-      "description": "Optional. The NetSuite shipping item for each Swell shipping service. Without a row, the sales order gets the shipping charge and no shipping item.",
+      "description": "Without a row, the sales order gets the shipping charge and no shipping item",
       "item_label": "shipping method",
       "fields": [
         {
@@ -92,7 +89,7 @@
       "id": "fields",
       "label": "Extra fields",
       "type": "collection",
-      "description": "Optional. Copies a value from the Swell order to a custom body field of the sales order. The Swell field is a path in the order, for example $app.wholesale_desk.date_due or comments.",
+      "description": "Copies values from the Swell order to custom body fields of the sales order",
       "item_label": "field",
       "fields": [
         {

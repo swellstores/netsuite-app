@@ -1,20 +1,20 @@
 {
   "label": "Customers",
   "position": 3,
-  "description": "With their first order, a Swell customer in a customer group is matched to the NetSuite customer with the same e-mail address. Any other customer, and one with no match, is created in NetSuite. To connect a buyer to their existing NetSuite customer, put their account in a customer group before their first order. After that, NetSuite decides their payment terms, credit limit and price level, which sets their Swell customer group. Company name and phone can be changed on either side.",
+  "description": "With their first order, a customer in a customer group is matched to the NetSuite customer with the same e-mail address. Other customers, and those with no match, are created in NetSuite. After that, NetSuite decides their payment terms, credit limit and price level, which sets their Swell customer group. Company name and phone can be changed on either side.",
   "fields": [
     {
       "id": "subsidiary",
       "label": "Subsidiary for new customers",
       "type": "short_text",
-      "description": "NetSuite OneWorld accounts only: the ID of the subsidiary new customers belong to. Test connection lists them.",
+      "description": "NetSuite OneWorld accounts only. Test connection lists the IDs.",
       "admin_span": 2
     },
     {
       "id": "groups",
       "label": "Price levels and customer groups",
       "type": "collection",
-      "description": "The Swell customer group for each NetSuite price level. A customer on a price level gets its group, and the price level's prices become that group's prices. A row without a group sets each product's regular price. Create the groups first under Settings > Customers.",
+      "description": "A customer on a price level gets its group, and the price level's prices become the group's prices. A row without a group sets the regular price. Create the groups first under Settings > Customers.",
       "item_label": "price level",
       "fields": [
         {
@@ -22,14 +22,14 @@
           "label": "NetSuite price level",
           "type": "short_text",
           "required": true,
-          "description": "The price level's name or ID, as Test connection lists them.",
+          "description": "Name or ID, as Test connection lists them",
           "placeholder": "For example: Wholesale"
         },
         {
           "id": "group",
           "label": "Swell customer group ID",
           "type": "short_text",
-          "description": "Empty: this price level sets the regular price.",
+          "description": "Leave empty to set the regular price",
           "placeholder": "For example: wholesale"
         }
       ]

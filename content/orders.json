@@ -43,7 +43,7 @@
           "loading_label": "Starting\u2026",
           "modal": {
             "title": "Send to NetSuite",
-            "description": "Sends each selected order to NetSuite as a sales order, if it has none yet. An order that is in NetSuite is never sent twice. The results appear under Orders > NetSuite sales orders.",
+            "description": "Orders already in NetSuite aren't sent again. Results appear under Orders > NetSuite sales orders.",
             "submit_label": "Send"
           }
         }
@@ -57,7 +57,7 @@
           "label": "Send to NetSuite",
           "function": "send-orders",
           "loading_label": "Sending\u2026",
-          "hint": "Sends this order to NetSuite now, or retries it. An order that is in NetSuite is never sent twice"
+          "hint": "Orders already in NetSuite aren't sent again"
         }
       ],
       "tabs": [
