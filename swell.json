@@ -10,28 +10,28 @@
 	"price_external": true,
 	"images": [
 		{
+			"id": "cover",
+			"title": "NetSuite for Swell",
+			"description": "B2B orders become NetSuite sales orders. Prices, stock and customer terms come from NetSuite.",
+			"image_src": "assets/images/1-cover.png"
+		},
+		{
+			"id": "how-it-works",
+			"title": "From your store to NetSuite and back",
+			"description": "Buyers order online at their own prices. Your team fulfills and invoices in NetSuite, and Swell gets the tracking and invoices.",
+			"image_src": "assets/images/2-how-it-works.png"
+		},
+		{
 			"id": "sales-orders",
-			"image_src": "assets/images/1-sales-orders.png",
-			"title": "Orders become NetSuite sales orders",
-			"description": "Each order goes to NetSuite when it's placed, with the buyer's account, PO number and prices."
+			"title": "Every order as a NetSuite sales order",
+			"description": "See each order's sales order number, customer, PO number and total, with its status in NetSuite.",
+			"image_src": "assets/images/3-sales-orders.png"
 		},
 		{
 			"id": "invoices-shipments",
-			"image_src": "assets/images/2-invoices-shipments.png",
-			"title": "Invoices and shipments come back",
-			"description": "Each order shows its NetSuite invoices and what's due. Fulfillments become Swell shipments with tracking."
-		},
-		{
-			"id": "needs-attention",
-			"image_src": "assets/images/3-needs-attention.png",
-			"title": "Nothing lost quietly",
-			"description": "Orders NetSuite can't take are listed with the reason. Correct the cause and retry."
-		},
-		{
-			"id": "setup",
-			"image_src": "assets/images/4-setup.png",
-			"title": "Nothing to install in NetSuite",
-			"description": "The app makes a certificate for you to upload in NetSuite, then tests the connection."
+			"title": "Invoices and tracking from NetSuite",
+			"description": "See what's invoiced and what's due, each invoice with its due date, and each NetSuite fulfillment with its tracking number.",
+			"image_src": "assets/images/4-invoices-shipments.png"
 		}
 	],
 	"permissions": [
